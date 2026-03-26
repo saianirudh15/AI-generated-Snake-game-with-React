@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-vt323: "VT323", monospace;
+}
+
+body {
+  background-color: #000;
+  color: #0ff;
+  font-family: "VT323", monospace;
+  overflow: hidden;
+}
+
+.glitch-wrapper { position: relative; }
+.glitch { position: relative; color: #0ff; font-weight: bold; }
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000;
+}
+.glitch::before {
+  left: 2px; text-shadow: -2px 0 #f0f; clip-path: inset(20% 0 80% 0);
+  animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+.glitch::after {
+  left: -2px; text-shadow: -2px 0 #0ff; clip-path: inset(80% 0 5% 0);
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); }
+  20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); }
+  40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+  80% { clip-path: inset(10% 0 70% 0); transform: translate(-2px, 1px); }
+  100% { clip-path: inset(30% 0 40% 0); transform: translate(2px, -1px); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -1px); }
+  20% { clip-path: inset(30% 0 20% 0); transform: translate(-2px, 2px); }
+  40% { clip-path: inset(70% 0 10% 0); transform: translate(2px, -2px); }
+  60% { clip-path: inset(20% 0 50% 0); transform: translate(-2px, 1px); }
+  80% { clip-path: inset(50% 0 30% 0); transform: translate(2px, -1px); }
+  100% { clip-path: inset(5% 0 80% 0); transform: translate(-2px, 2px); }
+}
+
+.bg-static {
+  position: fixed; top: -50%; left: -50%; right: -50%; bottom: -50%;
+  width: 200%; height: 200%;
+  background: transparent url('https://assets.iceable.com/img/noise-transparent.png') repeat 0 0;
+  animation: bg-animation .2s infinite; opacity: 0.6; pointer-events: none; z-index: 40;
+}
+
+@keyframes bg-animation {
+  0% { transform: translate(0,0) }
+  20% { transform: translate(-10%,5%) }
+  40% { transform: translate(-5%,15%) }
+  60% { transform: translate(15%,0) }
+  80% { transform: translate(-15%,0) }
+  100% { transform: translate(5%,0) }
+}
+
+.scanline {
+  width: 100%; height: 100px;
+  background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0,255,255,0.2) 50%, rgba(0,0,0,0) 100%);
+  position: fixed; top: -100px; left: 0;
+  animation: scanline 6s linear infinite; pointer-events: none; z-index: 50;
+}
+
+@keyframes scanline { 0% { top: -100px; } 100% { top: 100vh; } }
+
+.screen-tear { animation: tear 4s infinite; }
+@keyframes tear {
+  0%, 95% { transform: skewX(0deg); }
+  96% { transform: skewX(5deg); }
+  97% { transform: skewX(-5deg); }
+  98% { transform: skewX(2deg); }
+  99%, 100% { transform: skewX(0deg); }
+}
+
+.crt-flicker { animation: flicker 0.15s infinite; }
+@keyframes flicker { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.85; } }
+
+input[type=range] { -webkit-appearance: none; background: transparent; }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; height: 16px; width: 10px; background: #f0f; cursor: pointer;
+}
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%; height: 16px; cursor: pointer; background: #000; border: 1px solid #0ff;
+}
